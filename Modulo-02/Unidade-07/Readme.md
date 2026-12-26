@@ -1,76 +1,85 @@
 # 🌳 Módulo 7: Árvore de Decisão Explicável, Lift e Cobertura — PRF 2025
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge)
-![Status](https://img.shields.io/badge/Entrega-Notebook%20T%C3%A9cnico--Interpretativo-brightgreen?style=for-the-badge)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=for-the-badge)
 
 * **Trilha:** Data Analytics com Dados Abertos da PRF
-* **Tema:** Acidentes em rodovias federais brasileiras — 2025
-* **Entrega:** Notebook Técnico-Interpretativo (`.ipynb`)
+* **Tema:** Acidentes em rodovias federais brasileiras — 2025 (`dados_prf.csv`)
+* **Entregável Final Consolidado:** `Relatório Analítico_ EDA vs. Árvore de Decisão (PRF 2025).docx`
 
-Esta pasta documenta o desenvolvimento do **Módulo 7**, focado no uso de **Árvores de Decisão Explicáveis** combinadas com métricas de **Confiança**, **Lift** e **Cobertura** para aprofundar os achados da Análise Exploratória de Dados (EDA) e do Dashboard em Power BI.
+Esta pasta documenta o desenvolvimento completo da **Unidade 7 (Módulo 7)**, que utiliza **Árvores de Decisão Explicáveis**, **Confiança**, **Lift** e **Cobertura** para aprofundar os achados da Análise Exploratória de Dados (EDA) e do Dashboard em Power BI, culminando no relatório comparativo final.
 
 ---
 
-## 🎯 Problema Central do Módulo
+## 🎯 Problema Central e Variável-Alvo
 
 > **Pergunta analítica:** *"Quais fatores estão associados a acidentes com vítimas fatais em rodovias federais brasileiras?"*
 
-### Variável-Alvo (`acidente_fatal`)
-* `acidente_fatal = 1` quando `mortos >= 1`
-* `acidente_fatal = 0` quando `mortos = 0`
+* **Variável-alvo (`acidente_fatal`):**
+  * `1` quando `mortos >= 1`
+  * `0` quando `mortos = 0`
+* **Base de referência (PRF 2025):** `72.529` acidentes registrados, sendo `5.210` fatais (**taxa global = `7,18%`**, denominador de todos os Lifts).
 
-* **Baseline global (PRF 2025):** `7,18%` de acidentes fatais (`5.210` ocorrências fatais em `72.529` registros).
-
-> **Propósito analítico:** O objetivo deste módulo **não é construir uma caixa-preta preditiva**, mas utilizar a árvore de decisão como **instrumento analítico** para identificar e traduzir combinações de fatores (regras *SE → ENTÃO*) associadas à maior gravidade relativa.
-
----
-
-## 📐 Conceitos-Chave Aplicados
-
-Para transformar os nós folha da árvore em inteligência de negócio, cada regra extraída é avaliada por três métricas complementares:
-
-| Métrica | O que mede | Papel na interpretação |
-| :--- | :--- | :--- |
-| **Confiança (Taxa Fatal do Nó)** | Proporção de acidentes fatais dentro daquele subgrupo específico. | Indica a gravidade relativa da combinação de fatores. |
-| **Lift** | Razão entre a Confiança da regra e a taxa global (`7,18%`). | Mostra quantas vezes o risco relativo daquele cenário supera a média nacional (`Lift > 1`). |
-| **Cobertura (Suporte)** | Percentual ou volume absoluto de acidentes que atendem à regra. | Garante relevância prática e evita conclusões baseadas em amostras minúsculas. |
+> **Propósito analítico:** O objetivo deste módulo **não é construir uma caixa-preta preditiva**, mas empregar a árvore de decisão como **instrumento analítico** para extrair combinações interpretáveis de fatores (regras *SE → ENTÃO*) associadas à maior gravidade relativa.
 
 ---
 
-## ✅ Checklist do Notebook Técnico-Interpretativo
+## 📂 Estrutura da Pasta (Entregas da Unidade 07)
 
-* [ ] **Definição clara do escopo e da variável-alvo** (`acidente_fatal`), documentando a taxa global de referência (`7,18%`).
-* [ ] **Prevenção de vazamento de dados (*data leakage*):** remoção rigorosa de variáveis que definem ou decorrem diretamente do óbito (como `mortos` e classificações de gravidade) antes do treinamento.
-* [ ] **Preparação e codificação das variáveis explicativas** (temporais, territoriais, estruturais, climáticas, tipo e causa).
-* [ ] **Treinamento de Árvore de Decisão rasa/explicável**, com hiperparâmetros controlados (`max_depth`, `min_samples_leaf`) para manter a legibilidade das regras.
-* [ ] **Visualização da árvore** e extração tabular das regras no formato *SE → ENTÃO*.
-* [ ] **Cálculo e ranqueamento por Confiança, Lift e Cobertura** (com filtro de cobertura mínima para estabilidade estatística).
-* [ ] **Interpretação analítica e confronto com a EDA:** identificação de padrões confirmados, novas combinações descobertas e regras frágeis.
-* [ ] **Registro explícito de limitações** (natureza associativa, ausência de denominador de fluxo/exposição e cautela gerencial).
-
----
-
-## ⚠️ Erros Comuns a Evitar
-
-* **Vazamento de dados (*Data Leakage*):** manter colunas como `mortos` ou `classificacao_acidente` entre as variáveis explicativas, gerando árvores artificialmente "perfeitas" e sem valor analítico.
-* **Árvores profundas demais (*Overfitting*):** priorizar acurácia em vez de interpretabilidade, criando dezenas de ramos impossíveis de traduzir em regras claras.
-* **Olhar apenas para o Lift:** destacar regras com Lift altíssimo, mas com cobertura minúscula (poucos registros), o que gera conclusões estatisticamente instáveis.
-* **Confundir associação com causalidade:** tratar as regras da árvore como prova de causa e efeito, ignorando variáveis não observadas na base (como velocidade exata ou volume de tráfego).
-* **Entregar apenas código sem interpretação:** deixar gráficos e tabelas soltos sem traduzir o que cada regra significa para o problema de segurança viária.
+```text
+├── atividade-01/
+│   └── Atividade-1.ipynb                                         # Auditoria da base modelável e prevenção de data leakage
+├── atividade-02/
+│   ├── Atividade-2.ipynb                                         # Codificação One-Hot e treinamento da árvore explicável (v1, v2 e v3)
+│   └── metricas_iniciais_atividade_2.csv                         # Métricas iniciais de treino das versões comparadas
+├── atividade-03/
+│   └── Atividade-3.ipynb                                         # Avaliação no teste, matriz de confusão e armadilha da acurácia
+├── atividade-04/
+│   └── Atividade-4.ipynb                                         # Extração das 14 folhas, Cobertura, Confiança, Lift e tradução analítica
+├── atividade-05/
+│   └── Atividade-5.ipynb                                         # Confronto sistemático EDA vs. Regras da Árvore (quadro de 4 colunas)
+├── Relatório Analítico_ EDA vs. Árvore de Decisão (PRF 2025).docx # Entregável final consolidado da Unidade 07
+└── README.md                                                     # Documentação geral da unidade
+```
 
 ---
 
-## 🚀 Próximos Passos na Trilha
+## 🗺️ Resumo das Atividades Entregues
 
-A entrega deste módulo alimenta diretamente a narrativa final do projeto — **qualidade técnica e interpretativa são igualmente importantes**.
+### 1. Atividade Prática 1 — Auditoria da Base Modelável (`Atividade-1.ipynb`)
+* **Escopo:** Padronização da base (`72.529` linhas), checagem de duplicidades (`0`), criação de variáveis interpretáveis (`mes`, `faixa_horaria`, `br_formatada`, `tracado_principal`) e auditoria coluna a coluna.
+* **Prevenção de *data leakage*:** Remoção das contagens de desfecho (`mortos`, `feridos`, `feridos_leves`, `feridos_graves`, `ilesos`, `ignorados`), de `pessoas` (vazamento indireto comprovado em `94,7%` das linhas) e de `classificacao_acidente` (vazamento disfarçado: `'COM VÍTIMAS FATAIS'` reunia `5.209` dos `5.210` fatais).
+* **Resultado:** Tabela de auditoria (`variável | decisão | justificativa`) e separação segura de `X` (**13 variáveis explicativas**) e `y` (`acidente_fatal`), validada por `assert`.
 
-* **Módulo 8 — Relatório e storytelling analítico:** consolidação dos achados da EDA, do Dashboard e das regras da Árvore de Decisão em uma narrativa executiva clara e orientada à decisão.
-* **Módulo 9 — Projeto prático final:** integração completa das entregas, documentação final do repositório e apresentação dos resultados.
+### 2. Atividade Prática 2 — Treinar a Primeira Árvore (`Atividade-2.ipynb`)
+* **Escopo:** Codificação categórica via `OneHotEncoder(min_frequency=100)` gerando **204 colunas binárias**, seguida de divisão estratificada **70% treino (`50.770`) / 30% teste (`21.759`)** com `random_state=42`.
+* **Comparação de modelos:** Avaliação de `v1` (prof. 4, sem peso), `v2` (prof. 3, `balanced`) e `v3` (prof. 4, `balanced`), todas com `min_samples_leaf=300` e `min_samples_split=600`.
+* **Resultado:** Seleção da **`v3`** (**4 níveis, 14 folhas**) como árvore principal pelo equilíbrio entre legibilidade e detalhamento de combinações. A importância agregada das variáveis confirmou o protagonismo de `tipo_acidente` (**`81,4%`**), seguido por `uso_solo` (`9,4%`), `tipo_pista` (`5,9%`) e `fase_dia` (`2,7%`).
+
+### 3. Atividade Prática 3 — Avaliar o Modelo (`Atividade-3.ipynb`)
+* **Escopo:** Geração de previsões exclusivamente no conjunto de teste, matriz de confusão e métricas por classe (`0` não fatal vs. `1` fatal).
+* **Diagnóstico:** Demonstração da **armadilha da acurácia** — a árvore `v1` (sem peso) atinge `92,3%` de acurácia apenas acompanhando a classe majoritária, mas com *recall* irrisório para fatais. Já a `v3` alcança ~`72%` de *recall* para a classe fatal, sem sobreajuste entre treino e teste (`F1` estável), ao custo de maior volume de falsos positivos (precisão ~`14%`), reforçando que métricas de classificação sozinhas não bastam para validar regras explicáveis.
+
+### 4. Atividade Prática 4 — Extrair e Ranquear Regras (`Atividade-4.ipynb`)
+* **Escopo:** Conversão dos 14 caminhos folha da árvore `v3` em regras *SE → ENTÃO*, com cálculo de **Cobertura**, **Confiança**, **Lift** (base completa) e **Lift no teste**.
+* **Priorização:** Aplicação do piso pré-definido de **cobertura mínima ≥ `1%`** (≈ `725` acidentes), retendo **8 regras válidas** e destacando o **Top 5 por Lift** (`6,43`, `4,33`, `3,94`, `1,76` e `1,01`), além da **Regra agregada `A`** (nó pai das folhas irmãs 25 e 26, com Lift **`6,48`**).
+
+### 5. Atividade Prática 5 — EDA versus Regras da Árvore (`Atividade-5.ipynb`)
+* **Escopo:** Recálculo dos Lifts isolados da EDA (mínimo de `500` registros) e construção do **quadro comparativo de 4 colunas** (`achado da EDA | regra relacionada | interpretação conjunta | cautela metodológica`).
+* **Rigor interpretativo:** Separação explícita entre **associação** (o que os dados mostram), **hipótese** (explicações plausíveis ainda não medidas) e **causalidade** (que não pode ser afirmada).
 
 ---
 
-## 👤 Autor
+## 📄 Entregável Final: `Relatório Analítico_ EDA vs. Árvore de Decisão (PRF 2025).docx`
 
-* **Alexandre de Souza Barbosa** — Projeto desenvolvido na trilha de Data Analytics (PRF 2025).
+O documento **`Relatório Analítico_ EDA vs. Árvore de Decisão (PRF 2025).docx`** consolida os resultados técnicos das 5 atividades respondendo de forma estruturada às cinco perguntas-guia do módulo:
+
+### 1. O que apareceu na EDA?
+* **Dissociação volume vs. gravidade:** *Colisão traseira* lidera em volume (`14.360`; `4,3%` fatais), mas *Atropelamento de Pedestre* (`29,5%`; Lift `4,11`) e *Colisão frontal* (`29,5%`; Lift `4,10`) lideram em letalidade.
+* **Causas, ambiente e tempo:** Destaques para *Pedestre andava na pista* (`41,3%`; Lift `5,74`), *Entrada inopinada do pedestre* (`30,4%`; Lift `4,24`), *Transitar na contramão* (`29,7%`; Lift `4,14`), trechos rurais (`9,1%` vs. `4,6%` urbano), pistas simples (`9,9%` vs. `4,9%` dupla), *Plena noite* (`10,2%`), *Amanhecer* (`11,2%`), madrugada (`2h–5h`: `12,3%` a `13,7%`) e domingo (`8,9%`).
+* **Território e clima:** Taxas isoladas elevadas em MA (`18,7%`), PA (`17,3%`), BR-423 (`21,9%`), BR-222 (`18,2%`), BR-010 (`17,0%`) e *Nevoeiro/Neblina* (`10,8%`).
+
+### 2. O que apareceu na Árv
