@@ -82,4 +82,56 @@ O documento **`Relatório Analítico_ EDA vs. Árvore de Decisão (PRF 2025).doc
 * **Causas, ambiente e tempo:** Destaques para *Pedestre andava na pista* (`41,3%`; Lift `5,74`), *Entrada inopinada do pedestre* (`30,4%`; Lift `4,24`), *Transitar na contramão* (`29,7%`; Lift `4,14`), trechos rurais (`9,1%` vs. `4,6%` urbano), pistas simples (`9,9%` vs. `4,9%` dupla), *Plena noite* (`10,2%`), *Amanhecer* (`11,2%`), madrugada (`2h–5h`: `12,3%` a `13,7%`) e domingo (`8,9%`).
 * **Território e clima:** Taxas isoladas elevadas em MA (`18,7%`), PA (`17,3%`), BR-423 (`21,9%`), BR-222 (`18,2%`), BR-010 (`17,0%`) e *Nevoeiro/Neblina* (`10,8%`).
 
-### 2. O que apareceu na Árv
+### 2. O que apareceu na Árvore de Decisão?
+Com cobertura mínima de `1%`, emergiram **5 regras principais** (todas com estabilidade confirmada no conjunto de teste) e a **Regra agregada `A`**:
+
+| Regra | Condição | Registros (Cobertura) | Confiança | Lift (Teste) |
+| :--- | :--- | :---: | :---: | :---: |
+| **Regra 1** *(folha 11)* | Atropelamento de pedestre + fora do pleno dia + rural | `885` (`1,22%`) | `46,2%` | **`6,43`** (`6,40`) |
+| **Regra 2** *(folha 22)* | Colisão frontal + rural + causa ≠ contramão + fora das `18h–20h` | `1.722` (`2,37%`) | `31,1%` | **`4,33`** (`4,13`) |
+| **Regra 3** *(folha 12)* | Atropelamento de pedestre + urbano + fora do pleno dia | `1.133` (`1,56%`) | `28,3%` | **`3,94`** (`4,03`) |
+| **Regra 4** *(folha 18)* | Colisão frontal + urbano + causa ≠ contramão | `871` (`1,20%`) | `12,6%` | **`1,76`** (`1,54`) |
+| **Regra 5** *(folha 8)* | Rural + pista simples + demais tipos de acidente | `20.092` (`27,70%`) | `7,3%` | **`1,01`** (`1,02`) |
+| **Regra A** *(folhas 25+26)* | Colisão frontal + rural + causa = transitar na contramão | `1.117` (`1,54%`) | `46,6%` | **`6,48`** *(agregada)* |
+
+### 3. Quais padrões se repetem? (Convergências)
+* **Atropelamento de pedestre** e **colisão frontal** confirmam-se como os principais marcadores de gravidade nos dois caminhos.
+* **Ambiente rural** mantém taxas consistentemente superiores ao urbano mesmo ao comparar o mesmo tipo de sinistro (Regra 1 `46,2%` vs. Regra 3 `28,3%`; Regra 2 `31,1%` vs. Regra 4 `12,6%`).
+* **Períodos fora do pleno dia** elevam substancialmente a letalidade dos atropelamentos.
+
+### 4. Quais padrões são novos?
+* **Salto combinado do atropelamento:** Sobe de `29,5%` (EDA isolada) para **`46,2%`** (Lift `6,43`) em trecho rural fora do pleno dia.
+* **Contraste rural vs. urbano na colisão frontal sem contramão:** Queda de `31,1%` (Regra 2) para `12,6%` (Regra 4).
+* **Efeito de confusão em pista simples + rural:** A Regra 5 mostra que, ao excluir colisões frontais e atropelamentos, os demais acidentes em rodovia rural de pista simples (`27,7%` da base) caem para **`7,3%`** de fatalidade (Lift `1,01`) — praticamente na média nacional.
+
+### 5. Quais padrões parecem frágeis? (Cautelas Metodológicas)
+* **Baixa cobertura individual:** Folhas 25 (`0,80%`) e 26 (`0,74%`) exigiram agregação no nó pai (`Regra A`); na EDA, recortes pequenos como BR-423 (`183`) e suicídio presumido (`190`) são mais sensíveis a oscilações.
+* **Cortes artificiais do algoritmo:** A exclusão `faixa_horaria ≠ 18H-20H` na Regra 2 aumenta a pureza estatística do nó, mas tem baixo valor gerencial isolado.
+* **Variáveis *ex-post*:** `causa_acidente` é registrada após a apuração do sinistro, impedindo uso preditivo prévio ou afirmação de mecanismo causal.
+* **Ausência na árvore rasa:** O fato de `UF`, `BR`, neblina e domingo não entrarem nos 4 níveis da árvore não prova ausência de associação, apenas menor poder de separação global diante de `tipo_acidente` e `uso_solo`.
+* **Exposição e causalidade:** Velocidade, visibilidade, fadiga e tempo de socorro são hipóteses não medidas na base; sem volume de tráfego (exposição ao risco), os resultados expressam **exclusivamente associação estatística**.
+
+---
+
+## ✅ Checklist da Unidade 07
+
+* [x] Escopo, pergunta central e variável-alvo (`acidente_fatal`) definidos com taxa global de `7,18%`.
+* [x] Auditoria completa da base com bloqueio automático (`assert`) contra *data leakage*.
+* [x] Treinamento de árvore explicável (`max_depth=4`, `class_weight="balanced"`) e visualização interpretada.
+* [x] Avaliação no conjunto de teste com matriz de confusão, métricas por classe e análise da armadilha da acurácia.
+* [x] Extração das regras *SE → ENTÃO*, filtro de cobertura mínima (`1%`), ranqueamento por Lift e checagem de estabilidade no teste.
+* [x] Confronto EDA vs. Árvore consolidado no entregável final **`Relatório Analítico_ EDA vs. Árvore de Decisão (PRF 2025).docx`**.
+
+---
+
+## 🚀 Próximos Passos na Trilha
+
+A entrega desta unidade alimenta diretamente a narrativa executiva final do projeto:
+* **Módulo 8 — Relatório e storytelling analítico:** Integração dos achados da EDA, do Dashboard em Power BI e das regras explicáveis em uma narrativa orientada à decisão.
+* **Módulo 9 — Projeto prático final:** Consolidação completa do repositório e apresentação final dos resultados.
+
+---
+
+## 👤 Autor
+
+* **Alexandre de Souza Barbosa** — Projeto desenvolvido na trilha de Data Analytics (PRF 2025).
