@@ -1,10 +1,9 @@
-```markdown
 # 🛣️ Dashboard Interativo e Navegável: Acidentes nas Rodovias Federais (PRF 2025)
 
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![DAX](https://img.shields.io/badge/DAX-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)
-![Power Query](https://img.shields.io/badge/Power%20Query-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Concluído-brightgreen?style=for-the-badge)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge)
+![DAX](https://img.shields.io/badge/DAX-0078D4?style=for-the-badge)
+![Power Query](https://img.shields.io/badge/Power%20Query-217346?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=for-the-badge)
 
 Este repositório documenta a concepção, modelagem e entrega final do dashboard analítico do projeto **Acidentes nas Rodovias Federais do Brasil — 2025**, construído no **Power BI Desktop** (`Projeto-PRF-produto-final.pbix`) a partir dos **72.529 registros** oficiais da Polícia Rodoviária Federal (PRF).
 
@@ -39,6 +38,7 @@ O projeto transforma os resultados da Análise Exploratória de Dados (EDA) em u
 A arquitetura analítica do painel evidencia o achado central do estudo: a **dissociação entre volume absoluto de ocorrências e gravidade relativa**. Os estados, rodovias, horários e tipos de acidente que concentram mais registros não coincidem necessariamente com aqueles que apresentam maior risco relativo de morte.
 
 ### Baseline Global (PRF 2025)
+
 | Indicador | Valor (2025) |
 | :--- | :--- |
 | **Período analisado** | 1º de janeiro a 31 de dezembro de 2025 |
@@ -82,7 +82,6 @@ A arquitetura analítica do painel evidencia o achado central do estudo: a **dis
 │   ├── Medidas PRF - DAX.txt                         # Atividade 3: Documentação das medidas DAX
 │   └── Projeto-PRF-produto-final.pbix                # Entrega final consolidada (Atividades 1 a 6)
 └── README.md                                         # Documentação completa do projeto
-
 ```
 
 ---
@@ -90,34 +89,27 @@ A arquitetura analítica do painel evidencia o achado central do estudo: a **dis
 ## 🗺️ Passo a Passo da Construção (Atividades 1 a 6)
 
 ### Atividade 1 — Planejamento Estratégico de Analytics
-
 * **Objetivo:** Transformar o problema real em um plano de analytics estruturado antes de abrir qualquer ferramenta.
 * **Entrega:** `Planejamento_Estrategico_Geral_PRF.docx.pdf` (9 blocos + Matriz de Perguntas Analíticas).
 * **Principais definições:**
-* **Decisão apoiada:** Migrar o foco de segurança viária do volume absoluto para a letalidade, orientando patrulhamento (PRF), obras de infraestrutura (DNIT/Concessionárias) e campanhas segmentadas (Comunicação).
-* **Perguntas analíticas (P1 a P8):** Distribuição geográfica (P1), características estruturais da via (P2), picos temporais e luminosidade (P3), dinâmicas de impacto (P4), causas e comportamentos (P5), fatores meteorológicos (P6), interações críticas (P7) e rodovias prioritárias por volume × letalidade (P8).
-* **Mapeamento de dados e entregas:** 7 blocos de dados (D1 a D7), 5 indicadores-chave (I1 a I5) e 6 entregas planejadas (E1 a E6), com registro explícito de riscos (ex.: falta de denominador de fluxo/exposição) e premissas (ex.: agrupamento de nulos em `"Ignorado"` e limiares mínimos de volume).
-
-
+  * **Decisão apoiada:** Migrar o foco de segurança viária do volume absoluto para a letalidade, orientando patrulhamento (PRF), obras de infraestrutura (DNIT/Concessionárias) e campanhas segmentadas (Comunicação).
+  * **Perguntas analíticas (P1 a P8):** Distribuição geográfica (P1), características estruturais da via (P2), picos temporais e luminosidade (P3), dinâmicas de impacto (P4), causas e comportamentos (P5), fatores meteorológicos (P6), interações críticas (P7) e rodovias prioritárias por volume × letalidade (P8).
+  * **Mapeamento de dados e entregas:** 7 blocos de dados (D1 a D7), 5 indicadores-chave (I1 a I5) e 6 entregas planejadas (E1 a E6), com registro explícito de riscos (ex.: falta de denominador de fluxo/exposição) e premissas (ex.: agrupamento de nulos em `"Ignorado"` e limiares mínimos de volume).
 
 ---
 
 ### Atividade 2 — Importação Validada da Base Analítica
-
 * **Objetivo:** Carregar a base tratada no Power BI com tipos e campos conferidos, sem erros de leitura.
 * **Etapas executadas:**
-1. Abertura do Power BI Desktop e criação do modelo inicial (`Projeto-PRF.pbix`).
-2. Importação do CSV tratado da base analítica completa da PRF 2025.
-3. Conferência de tipagem no Power Query (inteiros para contagens e indicador binário `acidente_fatal`, decimais para `km`, datas e textos padronizados).
-4. Renomeação pontual de campos e remoção de colunas desnecessárias.
-5. Carga no modelo e reconciliação integral dos totais globais com Python/EDA (`72.529` acidentes, `5.210` fatais, `6.043` mortos, `83.550` feridos e `7,18%` de taxa fatal).
-
-
+  1. Abertura do Power BI Desktop e criação do modelo inicial (`Projeto-PRF.pbix`).
+  2. Importação do CSV tratado da base analítica completa da PRF 2025.
+  3. Conferência de tipagem no Power Query (inteiros para contagens e indicador binário `acidente_fatal`, decimais para `km`, datas e textos padronizados).
+  4. Renomeação pontual de campos e remoção de colunas desnecessárias.
+  5. Carga no modelo e reconciliação integral dos totais globais com Python/EDA (`72.529` acidentes, `5.210` fatais, `6.043` mortos, `83.550` feridos e `7,18%` de taxa fatal).
 
 ---
 
 ### Atividade 3 — Medidas DAX Essenciais
-
 * **Objetivo:** Criar e validar o conjunto mínimo de indicadores na tabela `Medidas PRF`, testados em cartões e responsivos a filtros.
 * **Documentação (`Medidas PRF - DAX.txt`):**
 
@@ -148,7 +140,6 @@ CALCULATE(
     AVERAGE(fAcidentes[mortos]),
     fAcidentes[mortos] > 0
 )
-
 ```
 
 > *Complementos no modelo:* Também foram incorporadas as medidas `Total de Feridos` (`83.550`) e `Feridos Graves` (`16.354`) para ampliar a leitura de gravidade não fatal.
@@ -156,75 +147,53 @@ CALCULATE(
 ---
 
 ### Atividade 4 — Primeira Versão das Páginas do Dashboard
-
 Construção das 4 páginas funcionais de base, cada uma com cartões de KPIs e segmentadores:
 
 1. **Visão Geral**
-* **Cartões:** `Total de Acidentes` (`72.529`), `Total de Mortos` (`6.043`), `Total de Acidentes Fatais` (`5.210`), `Taxa de Acidentes Fatais` (`7,18%`) e `Mortos por 100 acidentes` (`8,33%`).
-* **Visual:** Gráfico de linhas mensal comparando a evolução de acidentes totais e acidentes fatais (janeiro a dezembro).
-
-
+   * **Cartões:** `Total de Acidentes` (`72.529`), `Total de Mortos` (`6.043`), `Total de Acidentes Fatais` (`5.210`), `Taxa de Acidentes Fatais` (`7,18%`) e `Mortos por 100 acidentes` (`8,33%`).
+   * **Visual:** Gráfico de linhas mensal comparando a evolução de acidentes totais e acidentes fatais (janeiro a dezembro).
 2. **Acidentes Fatais**
-* **Cartões:** `Total de Acidentes Fatais` (`5.210`), `Taxa de Acidentes Fatais` (`7,18%`) e `Média de mortos por acidente fatal` (`1,16`).
-* **Visuais:** Mapa coroplético de acidentes fatais por estado e rankings em barras horizontais por UF (MG `647`, PR `511`, BA `476`), BR (BR-101 `682`, BR-116 `638`, BR-153 `226`), tipo (*Colisão frontal* `1.396`, *Atropelamento de Pedestre* `902`) e causa (*Ausência de reação do condutor* `779`, *Transitar na contramão* `736`).
-
-
+   * **Cartões:** `Total de Acidentes Fatais` (`5.210`), `Taxa de Acidentes Fatais` (`7,18%`) e `Média de mortos por acidente fatal` (`1,16`).
+   * **Visuais:** Mapa coroplético de acidentes fatais por estado e rankings em barras horizontais por UF (MG `647`, PR `511`, BA `476`), BR (BR-101 `682`, BR-116 `638`, BR-153 `226`), tipo (*Colisão frontal* `1.396`, *Atropelamento de Pedestre* `902`) e causa (*Ausência de reação do condutor* `779`, *Transitar na contramão* `736`).
 3. **Distribuição Geográfica**
-* **Cartões:** `Total de Acidentes`, `Total de Acidentes Fatais`, `Total de Mortos`, `Total de Feridos` (`83.550`) e `Taxa de Acidentes Fatais`.
-* **Visuais:** Mapa nacional de ocorrências totais e rankings por estado (MG `9,6 Mil`, SC `8,2 Mil`, PR `7,6 Mil`) e por município (Brasília `1.011`, Duque de Caxias `847`, São José `761`).
-
-
+   * **Cartões:** `Total de Acidentes`, `Total de Acidentes Fatais`, `Total de Mortos`, `Total de Feridos` (`83.550`) e `Taxa de Acidentes Fatais`.
+   * **Visuais:** Mapa nacional de ocorrências totais e rankings por estado (MG `9,6 Mil`, SC `8,2 Mil`, PR `7,6 Mil`) e por município (Brasília `1.011`, Duque de Caxias `847`, São José `761`).
 4. **Distribuição Temporal**
-* **Visuais (gráficos combinados de colunas + linha de taxa):** Acidentes, acidentes fatais e taxa fatal por **mês** (pico de volume em dezembro com `6.788` e pico de taxa em maio com `8,27%`), **trimestre**, **fase do dia** (`Pleno dia` com `5,07%` vs. `Plena Noite` `10,18%` e `Amanhecer` `11,20%`) e **dia da semana** (domingo com pico de `8,87%`).
-
-
+   * **Visuais (gráficos combinados de colunas + linha de taxa):** Acidentes, acidentes fatais e taxa fatal por **mês** (pico de volume em dezembro com `6.788` e pico de taxa em maio com `8,27%`), **trimestre**, **fase do dia** (`Pleno dia` com `5,07%` vs. `Plena Noite` `10,18%` e `Amanhecer` `11,20%`) e **dia da semana** (domingo com pico de `8,87%`).
 
 ---
 
 ### Atividade 5 — Páginas Analíticas Orientadas ao Alvo
-
 Expansão do painel com foco em proporção, associações entre variáveis, trechos críticos e registro de hipóteses:
 
 1. **Fatores associados: causas e tipos**
-* Gráficos combinados (colunas + linha de taxa) cruzando volume total, acidentes fatais e taxa percentual por `tipo_acidente` e `causa_acidente`.
-
-
+   * Gráficos combinados (colunas + linha de taxa) cruzando volume total, acidentes fatais e taxa percentual por `tipo_acidente` e `causa_acidente`.
 2. **Fatores associados à gravidade**
-* Rankings percentuais por tipo (*Atropelamento de Pedestre* `29,51%`, *Colisão frontal* `29,46%`), causa (*Suicídio (presumido)* `55,79%`, *Pedestre andava na pista* `41,25%`, *Entrada inopinada do pedestre* `30,43%`, *Transitar na contramão* `29,74%`), condição meteorológica (*Nevoeiro/Neblina* `10,85%`, *Vento* `8,65%`) e gráfico combinado de `Feridos Graves` × `Taxa de Acidentes Fatais` por tipo de pista (*Simples*, *Dupla* e *Múltipla*).
-
-
+   * Rankings percentuais por tipo (*Atropelamento de Pedestre* `29,51%`, *Colisão frontal* `29,46%`), causa (*Suicídio (presumido)* `55,79%`, *Pedestre andava na pista* `41,25%`, *Entrada inopinada do pedestre* `30,43%`, *Transitar na contramão* `29,74%`), condição meteorológica (*Nevoeiro/Neblina* `10,85%`, *Vento* `8,65%`) e gráfico combinado de `Feridos Graves` × `Taxa de Acidentes Fatais` por tipo de pista (*Simples*, *Dupla* e *Múltipla*).
 3. **Relação com acidente fatal (Cruzamentos)**
-* Matrizes com formatação condicional (heatmap) cruzando **`tipo_acidente` × `fase_dia`** (destaque para *Atropelamento de Pedestre* na *Plena Noite* com `628` fatais e *Colisão frontal* na *Plena Noite* com `612` e *Pleno dia* com `607`) e **`causa_acidente` × `condicao_metereologica`**.
-
-
+   * Matrizes com formatação condicional (heatmap) cruzando **`tipo_acidente` × `fase_dia`** (destaque para *Atropelamento de Pedestre* na *Plena Noite* com `628` fatais e *Colisão frontal* na *Plena Noite* com `612` e *Pleno dia* com `607`) e **`causa_acidente` × `condicao_metereologica`**.
 4. **Segmentos Críticos**
-* Ranking de BRs e ranking de trechos rodoviários pela coluna calculada **`dRodovia[Faixa KM]`** (ex.: faixas `0-9`, `20-29`, `40-49`, `60-69`, `10-19`) para apoiar priorização territorial.
-
-
+   * Ranking de BRs e ranking de trechos rodoviários pela coluna calculada **`dRodovia[Faixa KM]`** (ex.: faixas `0-9`, `20-29`, `40-49`, `60-69`, `10-19`) para apoiar priorização territorial.
 5. **Hipóteses (para aprofundamento no Módulo 7)**
-1. A gravidade dos acidentes varia conforme suas configurações, sendo maior em colisões frontais e atropelamentos de pedestres.
-2. Acidentes em períodos de menor luminosidade (madrugada, noite e amanhecer) apresentam maior proporção de acidentes fatais.
-3. Acidentes em rodovias de pista simples apresentam maior proporção de fatalidade do que em pistas duplas ou múltiplas.
-4. A combinação entre fatores temporais e características da via está associada a diferentes níveis de gravidade, com combinações significativamente acima da taxa global.
-5. Condições territoriais e ambientais associam-se à gravidade, com maior letalidade em contextos rurais e em combinações de clima e fase do dia.
-
-
+   1. A gravidade dos acidentes varia conforme suas configurações, sendo maior em colisões frontais e atropelamentos de pedestres.
+   2. Acidentes em períodos de menor luminosidade (madrugada, noite e amanhecer) apresentam maior proporção de acidentes fatais.
+   3. Acidentes em rodovias de pista simples apresentam maior proporção de fatalidade do que em pistas duplas ou múltiplas.
+   4. A combinação entre fatores temporais e características da via está associada a diferentes níveis de gravidade, com combinações significativamente acima da taxa global.
+   5. Condições territoriais e ambientais associam-se à gravidade, com maior letalidade em contextos rurais e em combinações de clima e fase do dia.
 
 ---
 
 ### Atividade 6 — Navegabilidade, Filtros e Interatividade
-
 * **Segmentadores em tela:** Filtros de acesso direto por **Estados e Municípios**, **BR**, **Tipo de Acidente** e **Causa**, adaptados ao propósito de cada página.
 * **Interações cruzadas:** Seleção em barras, linhas, matrizes ou estados no mapa recalcula dinamicamente os cartões e demais visuais.
 * **Painel lateral de Filtros:** Recortes temporais hierárquicos (`Ano`, `Trimestre`, `Mês`, `Dia`) via `dCalendario[data_inversa]` e suporte a filtros de página ou globais.
 * **Fluxo narrativo:** 9 páginas sequenciais que guiam o usuário do panorama global até cruzamentos críticos e hipóteses.
 
 #### 🧪 Evidência de Validação de Filtros (Página `Acidentes Fatais`)
-
 Teste realizado aplicando o filtro de página **`data_inversa - Mês = fevereiro`**:
 
 | Indicador (Cartão) | Sem Filtro (Global 2025) | Com Filtro (`Mês = fevereiro`) |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | **`Total de Acidentes Fatais`** | `5.210` | `362` |
 | **`Taxa de Acidentes Fatais`** | `7,18%` | `6,85%` |
 | **`Média de mortos por acidente fatal`** | `1,16` | `1,14` |
@@ -245,12 +214,10 @@ Todos os rankings e o mapa coroplético responderam simultaneamente ao filtro, c
 ## 📦 Entregável Final
 
 * **`Projeto-PRF-produto-final.pbix`** — Arquivo consolidado do Power BI Desktop contendo:
-* Modelo dimensional completo (`fAcidentes` + dimensões `d*` + tabela `Medidas PRF`);
-* Medidas DAX validadas e reconciliadas com a EDA;
-* **9 páginas** interativas e navegáveis (`Visão Geral`, `Acidentes Fatais`, `Distribuição Geográfica`, `Distribuição Temporal`, `Fatores associados: causas e tipos`, `Fatores associados à gravidade`, `Relação com acidente fatal`, `Segmentos Críticos` e `Hipóteses`);
-* Segmentadores, filtros hierárquicos e mapa vetorial do Brasil configurados.
-
-
+  * Modelo dimensional completo (`fAcidentes` + dimensões `d*` + tabela `Medidas PRF`);
+  * Medidas DAX validadas e reconciliadas com a EDA;
+  * **9 páginas** interativas e navegáveis (`Visão Geral`, `Acidentes Fatais`, `Distribuição Geográfica`, `Distribuição Temporal`, `Fatores associados: causas e tipos`, `Fatores associados à gravidade`, `Relação com acidente fatal`, `Segmentos Críticos` e `Hipóteses`);
+  * Segmentadores, filtros hierárquicos e mapa vetorial do Brasil configurados.
 
 ---
 
@@ -275,7 +242,3 @@ Todos os rankings e o mapa coroplético responderam simultaneamente ao filtro, c
 ## 👤 Autor
 
 * **Alexandre de Souza Barbosa** — Projeto desenvolvido para a **Aponti**.
-
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
-
-```
