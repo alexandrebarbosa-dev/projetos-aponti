@@ -70,22 +70,6 @@ A arquitetura analítica do painel evidencia o achado central do estudo: a **dis
 
 ---
 
-## 📂 Estrutura do Repositório
-
-```text
-├── 01_planejamento/
-│   └── Planejamento_Estrategico_Geral_PRF.docx.pdf   # Atividade 1: 9 blocos + Matriz de Perguntas
-├── 02_eda/
-│   └── Relatorio_Analitico_EDA.docx                  # Diagnóstico exploratório (baseline)
-├── 03_powerbi/
-│   ├── Projeto-PRF.pbix                              # Versão inicial (Atividades 2 a 5)
-│   ├── Medidas PRF - DAX.txt                         # Atividade 3: Documentação das medidas DAX
-│   └── Projeto-PRF-produto-final.pbix                # Entrega final consolidada (Atividades 1 a 6)
-└── README.md                                         # Documentação completa do projeto
-```
-
----
-
 ## 🗺️ Passo a Passo da Construção (Atividades 1 a 6)
 
 ### Atividade 1 — Planejamento Estratégico de Analytics
